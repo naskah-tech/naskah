@@ -1,0 +1,963 @@
+:root {
+  --wine: #741323;
+  --wine-dark: #510b18;
+  --wine-soft: #9a3546;
+  --cream: #fff0d8;
+  --paper: rgba(255,250,244,.77);
+  --ink: #351f23;
+  --muted: #725b5d;
+  --line: rgba(255,255,255,.62);
+  --font-d: 'Sora',sans-serif;
+  --font-b: 'Plus Jakarta Sans',sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html:has(body.student-auth),
+html:has(body.guru-auth) {
+  min-height: 100%;
+  background: #f2d7c4;
+}
+
+body.student-auth,
+body.guru-auth {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font: 400 12px/1.55 var(--font-b);
+  background: #f2d7c4 url('/assets/naskah-classroom-bg.png') center center/cover fixed no-repeat;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: var(--wine);
+}
+
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,rgba(255,235,204,.25),rgba(255,238,218,.08) 43%,rgba(91,13,26,.12)),
+    linear-gradient(0deg,rgba(89,14,25,.18),rgba(255,246,226,.10));
+}
+
+body.student-auth .brand,
+body.guru-auth .brand {
+  position: absolute;
+  z-index: 2;
+  top: 26px;
+  left: clamp(20px,4vw,64px);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--wine-dark);
+  filter: drop-shadow(0 2px 12px rgba(255,246,230,.3));
+}
+
+.auth-layout {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0,1.04fr) minmax(430px,.96fr);
+  align-items: center;
+  gap: clamp(24px,5vw,80px);
+  padding: 100px clamp(24px,5vw,76px) 30px;
+}
+
+.welcome-panel {
+  max-width: 620px;
+  padding: 22px 0 25px 2px;
+  color: var(--wine-dark);
+  text-shadow: 0 1px 16px rgba(255,241,216,.25);
+}
+
+.role-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid rgba(116, 19, 35, 0.24) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 247, 231, 0.58) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-d);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #351f23; /* Warna ink asli */
+}
+
+.chip-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #a12d3d;
+  animation: pulse 1.6s infinite;
+}
+
+.eyebrow {
+  margin: 0 0 25px !important; /* Kembalikan jarak renggang asli */
+  font-family: var(--font-d);
+  font-weight: 600;
+  font-size: 10px !important;
+  letter-spacing: 0.2em !important;
+  color: #813b42 !important; /* Kembalikan ke warna teks asli, bukan putih tombol */
+  text-transform: uppercase;
+}
+
+.welcome-panel h1 {
+  margin: 0;
+  font: 700 clamp(37px,4.35vw,65px)/1.17 var(--font-d);
+  letter-spacing: -.065em;
+  color: #64101f;
+  text-wrap: balance;
+}
+
+.welcome-panel h1 span {
+  color: #a12d3d;
+}
+
+.welcome-copy {
+  max-width: 455px;
+  margin: 20px 0 0;
+  color: #603a3b;
+  font: 400 14px/1.9 var(--font-b);
+}
+
+.welcome-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding: 12px 16px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 16px;
+  background: rgba(255,246,228,.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.note-spark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(116,19,35,.1);
+  color: var(--wine);
+  font-size: 17px;
+}
+
+.welcome-note strong,
+.welcome-note small {
+  display: block;
+}
+
+.welcome-note strong {
+  font: 600 11px var(--font-d);
+}
+
+.welcome-note small {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #785253;
+}
+
+.form-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* KUNCI GLASS CARD UTAMA — MENGIKUTI UKURAN FILE KANAN YANG RAPI */
+.glass-card {
+  box-sizing: border-box !important;
+  width: 470px !important;
+  max-width: 470px !important;
+  min-width: 470px !important;
+  padding: clamp(25px, 3.1vw, 39px) !important;
+  border: 1px solid rgba(255, 255, 255, .72) !important;
+  border-radius: 27px !important;
+  background: rgba(255, 251, 246, .57) !important;
+  box-shadow: 0 24px 80px rgba(74, 13, 27, .2), inset 0 1px 0 rgba(255, 255, 255, .8) !important;
+  backdrop-filter: blur(7px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  margin: 0 auto !important;
+}
+
+.card-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin: 0 auto 17px;
+}
+
+.heading-rule {
+  width: 100%;
+  max-width: 400px;
+  height: 3px;
+  margin: 0 auto 18px;
+  border-radius: 99px;
+  background: var(--wine);
+}
+
+.form-kicker {
+  margin: 0;
+  text-align: center;
+  color: #9b5c60;
+  font: 600 9px var(--font-d);
+  letter-spacing: .17em;
+}
+
+.glass-card h2 {
+  margin: 8px 0 6px;
+  text-align: center;
+  color: #6d1020;
+  font: 700 clamp(23px, 2vw, 29px)/1.3 var(--font-d);
+  letter-spacing: -.045em;
+}
+
+.form-description {
+  margin: 0 0 24px;
+  text-align: center;
+  color: #725c5c;
+  font: 400 12px/1.7 var(--font-b);
+}
+
+.field {
+  min-width: 0;
+  margin-top: 15px;
+  width: 100%;
+}
+
+/* =======================================================
+   PENYESUAIAN STYLE INPUT & LABEL AGAR SAMA PERSIS VERSI LAMA
+   ======================================================= */
+
+.field label {
+  display: block;
+  margin: 0 0 7px;
+  color: #4b2c30 !important; /* Kembalikan ke warna wine gelap asli */
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.field input {
+  display: block;
+  width: 100% !important;
+  height: 47px !important;
+  padding: 0 14px;
+  border: 1px solid rgba(112, 54, 62, .24) !important; /* Garis pembatas tipis transparan asli */
+  border-radius: 12px;
+  outline: none;
+  background: rgba(255, 255, 255, .52) !important; /* Putih transparan (efek kaca) asli */
+  color: #382329 !important; /* Warna teks ketikan input */
+  font-size: 12px !important;
+  transition: border-color .18s, box-shadow .18s, background .18s;
+}
+
+.field input::placeholder {
+  color: #a18d8c !important; /* Warna placeholder asli */
+}
+
+.field input:focus {
+  border-color: rgba(116, 19, 35, .72) !important;
+  background: rgba(255, 255, 255, .82) !important;
+  box-shadow: 0 0 0 3px rgba(116, 19, 35, .1) !important;
+}
+
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 90px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 8px;
+  background: rgba(116,19,35,.08);
+  color: var(--wine);
+  font: 600 10px var(--font-b);
+  cursor: pointer;
+}
+
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 17px 0 20px;
+  width: 100%;
+}
+
+.remember {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #68454a;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.remember input,
+.terms input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.custom-check {
+  position: relative;
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  flex: none;
+  border: 1.5px solid rgba(116,19,35,.6);
+  border-radius: 5px;
+  background: rgba(255,255,255,.45);
+}
+
+.remember input:checked + .custom-check,
+.terms input:checked + .custom-check {
+  background: var(--wine);
+  border-color: var(--wine);
+}
+
+.remember input:checked + .custom-check:after,
+.terms input:checked + .custom-check:after {
+  content: '✓';
+  position: absolute;
+  inset: -1px 0 0;
+  text-align: center;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.remember input:focus-visible + .custom-check,
+.terms input:focus-visible + .custom-check {
+  outline: 3px solid #8d263533;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #7e1d2d;
+  font: 600 10px var(--font-b);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.primary-button {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 49px !important;
+  padding: 12px 17px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 13px;
+  background: linear-gradient(105deg,#7a1426,#5b0c1b);
+  color: #fff9ef;
+  box-shadow: 0 10px 22px rgba(91,12,27,.2);
+  font: 600 12px var(--font-d);
+  cursor: pointer;
+  transition: transform .18s,box-shadow .18s,filter .18s;
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 13px 25px rgba(91,12,27,.25);
+  filter: brightness(1.07);
+}
+
+.primary-button:active {
+  transform: translateY(0);
+}
+
+.primary-button:disabled {
+  opacity: .7;
+  cursor: wait;
+  transform: none;
+}
+
+.button-arrow {
+  font-size: 16px;
+}
+
+.status {
+  min-height: 0;
+  margin: 0;
+  color: #7c1729;
+  font: 500 11px/1.6 var(--font-b);
+  overflow-wrap: anywhere;
+}
+
+.status:not(:empty) {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(116,19,35,.14);
+  border-radius: 10px;
+  background: rgba(255,255,255,.45);
+}
+
+.status[data-kind="error"] {
+  color: #9a1f2b;
+  background: rgba(255,230,230,.65);
+}
+
+.status[data-kind="success"] {
+  color: #315d43;
+  background: rgba(228,247,232,.7);
+}
+
+.access-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 17px;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 12px;
+  background: rgba(255,244,224,.44);
+}
+
+.info-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(116,19,35,.14);
+  color: var(--wine);
+  font: 700 11px var(--font-d);
+}
+
+.access-note p {
+  margin: 0;
+  color: #775355;
+  font: 400 10px/1.65 var(--font-b);
+}
+
+.switch-line {
+  margin: 19px 0 0;
+  text-align: center;
+  color: #705254;
+  font: 400 10px/1.7 var(--font-b);
+}
+
+.switch-line a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page-footer {
+  margin-top: 18px;
+  text-align: center;
+  font: 500 9px var(--font-b);
+  text-shadow: 0 1px 10px rgba(255,245,229,.5);
+}
+
+/* Logo */
+.naskah-logo {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}
+
+.naskah-logo-header {
+  width: 280px;
+  max-width: 90%;
+}
+
+.naskah-logo-card {
+  width: 250px;
+  max-width: 100%;
+}
+
+.card-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto 20px;
+}
+
+/* Judul dan cursor */
+.welcome-title {
+  margin: 0;
+  font: 700 clamp(37px,4.35vw,65px)/1.17 var(--font-d);
+  letter-spacing: -.065em;
+  color: #64101f;
+  text-wrap: balance;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: .9em;
+  margin-left: 5px;
+  vertical-align: -.04em;
+  border-radius: 2px;
+  background: #a12d3d;
+  animation: cursorBlink .8s steps(2,start) infinite;
+}
+
+@keyframes cursorBlink {
+to {
+visibility: hidden;
+}
+}
+@keyframes pulse {
+0%,100% {
+box-shadow: 0 0 0 0 rgba(141,38,53,.22);
+}
+50% {
+box-shadow: 0 0 0 5px rgba(141,38,53,0);
+}
+}
+/* PENGATURAN TATA LETAK PANEL KIRI AGAR RAPI KEMBALI */
+.auth-layout .welcome-panel {
+padding-top: 0;
+transform: translateY(-200px) !important;
+}
+.welcome-panel .eyebrow {
+margin-top: 0 !important;
+margin-bottom: 12px;
+}
+.welcome-panel .role-chip {
+margin-top: 0 !important;
+}
+/* Pembimbing */
+body.guru-auth {
+background: #f2d7c4 url('/assets/naskah.png') center/cover fixed no-repeat;
+}
+body.guru-auth .welcome-panel h1 span {
+color: #a12d3d;
+}
+/* =======================================
+MEDIA QUERIES (RESPONSIVE) YANG AMAN
+======================================= */
+@media (max-width: 900px) {
+.auth-layout {
+grid-template-columns: 1fr;
+gap: 28px;
+padding-left: 30px;
+padding-right: 30px;
+}
+.welcome-panel h1 {
+font-size: clamp(34px,4.4vw,48px);
+}
+.welcome-copy {
+font-size: 12px;
+}
+.glass-card {
+width: 100% !important;
+max-width: 430px !important;
+min-width: 0 !important;
+padding: 40px 40px !important;
+}
+}
+@media (max-width: 700px) {
+body.student-auth,
+body.guru-auth {
+background-attachment: scroll;
+background-position: center;
+}
+.bg-overlay {
+background: rgba(255,239,219,.36);
+}
+body.student-auth .brand,
+body.guru-auth .brand {
+top: 17px;
+left: 18px;
+}
+.auth-layout {
+display: flex;
+flex-direction: column;
+align-items: stretch;
+gap: 18px;
+padding: 86px 16px 22px;
+}
+.welcome-panel {
+padding: 10px 5px 0;
+max-width: 100%;
+transform: none !important;
+}
+.role-chip {
+font-size: 9px;
+padding: 6px 10px;
+}
+.eyebrow {
+margin: 19px 0 8px;
+font-size: 9px;
+}
+.welcome-panel h1 {
+font-size: clamp(30px,8.5vw,43px);
+line-height: 1.16;
+}
+.welcome-copy {
+margin-top: 11px;
+max-width: 520px;
+font-size: 12px;
+line-height: 1.7;
+}
+.welcome-note {
+display: none;
+}
+.form-panel {
+margin-top: 2px;
+}
+.glass-card {
+width: 100% !important;
+max-width: 430px !important;
+min-width: 0 !important;
+padding: 40px 40px !important;
+border-radius: 22px !important;
+}
+.glass-card h2 {
+font-size: 24px;
+}
+.field input {
+height: 45px !important;
+}
+}
+/* KUNCI TAMPILAN DESTOP */
+@media (min-width: 900px) {
+.auth-layout {
+grid-template-columns: minmax(0, 1fr) minmax(560px, 1fr) !important;
+gap: clamp(24px, 5vw, 80px);
+}
+.form-panel {
+transform: translateY(-100px) !important;
+transform: translateX(-80px);
+}
+}
+
+/* =======================================================
+   PEMBERSIH TOTAL: KEMBALIKAN .EYEBROW KE BENTUK TEKS BIASA
+   ======================================================= */
+
+/* Netralkan efek tombol dari design system global */
+.welcome-panel .eyebrow {
+  display: block !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  
+  /* Kembalikan font dan warna cokelat kemerahan asli */
+  font-family: 'Sora', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 10px !important;
+  letter-spacing: 0.2em !important;
+  color: #813b42 !important;
+  text-transform: uppercase !important;
+  
+  /* Atur jarak margin renggangnya */
+  margin-top: 20px !important;
+  margin-bottom: 12px !important;
+}
+
+/* Hilangkan lingkaran animasi pulse merah yang mengikutinya di landing page */
+.welcome-panel .eyebrow .dot {
+  display: none !important;
+}
+
+/* =======================================================
+   PEMBERSIH TOTAL: KEMBALIKAN FOOTER JADI TEKS BIASA
+   ======================================================= */
+
+.form-panel .page-footer {
+  /* Hapus total background kotak merah raksasa, border, dan padding bawaan */
+  display: block !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  margin-top: 18px !important;
+  width: auto !important;
+  max-width: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  position: static !important;
+  transform: none !important;
+
+  /* Kembalikan warna teks cokelat tipis transparan sesuai versi asli */
+  color: #603b3f !important;
+  text-align: center !important;
+  font-family: var(--font-b) !important;
+  font-size: 9px !important;
+  font-weight: 500 !important;
+  text-shadow: 0 1px 10px rgba(255,245,229,.5) !important;
+}
+
+/* =======================================================
+   GESER GLASS CARD AGAR LEBIH KE KIRI
+   ======================================================= */
+
+@media (min-width: 900px) {
+  /* Ubah pembagian kolom grid: kolom kiri diperkecil sedikit, kolom kanan diperlebar */
+  .auth-layout {
+    grid-template-columns: minmax(0, 0.95fr) minmax(430px, 1.05fr) !important;
+  }
+
+  /* Tarik panel form ke arah kiri menggunakan margin negatif */
+  .form-panel {
+    margin-left: -30px !important; /* <--- Ubah angka ini (misal -70px) jika ingin lebih ke kiri lagi */
+  }
+}
+
+/* =======================================================
+   PENGATURAN TINGGI PANEL KIRI OTOMATIS (MURID & GURU)
+   ======================================================= */
+
+@media (min-width: 900px) {
+  /* Jika ini halaman LOGIN MURID (Teks pendek, dinaikkan lebih tinggi) */
+  body.student-auth .auth-layout .welcome-panel {
+    padding-top: 0;
+    transform: translateY(-180px) !important;
+  }
+
+  /* Jika ini halaman LOGIN GURU (Teks panjang, diturunkan dikit biar gak nabrak logo) */
+  body.guru-auth .auth-layout .welcome-panel {
+    padding-top: 0;
+    transform: translateY(-120px) !important; /* <--- Diatur agar pas di bawah logo */
+  }
+
+  /* Tambahan: Rapikan jarak eyebrow pembimbing */
+  body.guru-auth .welcome-panel .eyebrow {
+    margin-top: 24px !important;
+    margin-bottom: 8px !important;
+  }
+}
+
+/* =======================================================
+   PAKSA MERENDER BENTUK FISIK KURSOR MANUAL DI LOGIN
+   ======================================================= */
+
+/* Buat ulang animasi kedip khusus untuk ruang login agar tidak terpengaruh landing page */
+@keyframes loginCursorBlink {
+  0%, 100% {
+    opacity: 1;
+    visibility: visible;
+  }
+  50% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* =======================================================
+   ANIMASI KURSOR KETIK DINAMIS NASKAH LOGIN
+   ======================================================= */
+
+@keyframes blinkEffect {
+  50% { opacity: 0; }
+}
+
+.welcome-panel .welcome-title .typing-cursor {
+  display: inline-block !important;
+  color: #a12d3d !important; /* Warna merah marun kursor */
+  font-weight: 300 !important;
+  margin-left: 4px !important;
+  animation: blinkEffect 0.7s infinite !important; /* Membuat kursor berkedip hidup */
+  font-family: monospace !important;
+}
+
+/* =======================================================
+   KEMBALIKAN KURSOR KETIK ASLI BIAR BERKEDIP
+   ======================================================= */
+@keyframes blinkEffect {
+  50% { opacity: 0; }
+}
+
+/* =======================================================
+   KURSOR KETIK ELEGAN DAN MINIMALIS UNTUK HALAMAN LOGIN
+   ======================================================= */
+@keyframes blinkEffect {
+  50% { opacity: 0; }
+}
+
+.welcome-panel .welcome-title .typing-cursor {
+  display: inline-block !important;
+  content: "" !important;
+  width: 3px !important;
+  height: 0.85em !important;
+  margin-left: 6px !important;
+  background-color: #a12d3d !important; /* Warna kursor merah marun */
+  vertical-align: -0.05em !important;
+  animation: blinkEffect 0.7s infinite !important;
+}
+
+/* =======================================================
+   KUNCI FINAL LAYOUT: KANAN TETAP TENGAH, KIRI MEPEET ATAS
+   ======================================================= */
+
+@media (min-width: 900px) {
+  /* 1. Kembalikan grid induk agar menyelaraskan konten di tengah secara vertikal */
+  .auth-layout, 
+  main.auth-layout {
+    align-items: center !important; 
+  }
+
+  /* 2. Isolasi panel kiri (.welcome-panel) agar lepas dari lock tengah, paksa dia mepet ke atas */
+  .auth-layout .welcome-panel {
+    align-self: start !important; /* <--- Ini kuncinya! Hanya panel kiri yang menempel ke atas */
+    margin-top: 200px !important;  /* Jarak aman di bawah logo header NASKAH */
+    padding-top: 0 !important;
+    transform: none !important;
+  }
+
+  /* 3. Kembalikan kontainer judul h1 agar tidak memakan space kosong min-height gaib */
+  .welcome-panel h1.welcome-title,
+  .auth-layout .welcome-title {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  /* 4. Amankan posisi panel form kanan agar tetap berada di tengah layar dengan sempurna */
+  .auth-layout .form-panel {
+    align-self: center !important; /* Mengunci kotak login tetap di tengah vertikal */
+    margin-top: 0 !important;
+    transform: translateY(-100px) !important;
+  }
+}
+
+/* =======================================================
+   SEJAJARKAN TEKS SYARAT KETENTUAN PAS DI TENGAH CHECKBOX
+   ======================================================= */
+
+.terms {
+  display: flex !important;
+  align-items: center !important; /* <--- Memaksa teks naik sejajar vertikal di tengah kotak */
+  gap: 10px !important; /* Mengatur jarak renggang antara kotak dengan tulisan */
+}
+
+/* Rapikan posisi kotak check agar tidak penyok atau miring */
+.terms .custom-check {
+  margin-top: 0 !important; /* Menghilangkan dorongan margin atas yang bikin melorot */
+  flex-shrink: 0 !important; /* Mencegah kotak mengecil saat teksnya panjang */
+}
+
+/* STATUS PESAN LOGIN & REGISTRASI NASKAH */
+.auth-status {
+  margin: 14px 0 0;
+  padding: 12px 15px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.auth-status.success {
+  color: #276749;
+  background: #eaf6ef;
+  border: 1px solid #c6e8d2;
+}
+
+.auth-status.error {
+  color: #9b2638;
+  background: #fff0f0;
+  border: 1px solid #f1cccc;
+}
+
+
+/* ==========================================
+   WHATSAPP CONSENT - CHECKBOX REGISTRASI GURU
+   ========================================== */
+
+.field.whatsapp-consent {
+  margin-top: 10px;
+  margin-bottom: 16px;
+}
+
+.field.whatsapp-consent label.checkbox-label {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 !important;
+  color: #4b2c30 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.field.whatsapp-consent input[type="checkbox"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline-grid !important;
+  place-content: center;
+  flex: 0 0 18px;
+  width: 18px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  padding: 0 !important;
+  margin: 2px 0 0 !important;
+  border: 1.5px solid rgba(116, 19, 35, .45) !important;
+  border-radius: 5px !important;
+  background: rgba(255, 255, 255, .75) !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+.field.whatsapp-consent input[type="checkbox"]:checked {
+  background: #741323 !important;
+  border-color: #741323 !important;
+}
+
+.field.whatsapp-consent input[type="checkbox"]:checked::after {
+  content: "✓";
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.field.whatsapp-consent input[type="checkbox"]:focus {
+  outline: 3px solid rgba(116, 19, 35, .13);
+  outline-offset: 2px;
+  box-shadow: none !important;
+}

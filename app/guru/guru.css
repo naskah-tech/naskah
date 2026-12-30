@@ -1,0 +1,3398 @@
+/* =========================================
+   NASKAH — RUANG PEMBIMBING (prefix g-)
+   ========================================= */
+
+.g-layout {
+  --wine: #741323;
+  --dark: #4b101b;
+  --gold: #d7b36a;
+  --line: #eee4df;
+  --muted: #938380;
+
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  min-height: 100vh;
+  background: #fbf7ee;
+  color: #332326;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+}
+
+.g-layout * {
+  box-sizing: border-box;
+}
+
+.g-layout button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---------- SIDEBAR ---------- */
+.g-sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 0 16px 24px;
+  color: #fff6ee;
+  background: linear-gradient(160deg, #5b101e, #741323 60%, #43101a);
+}
+
+.g-brand {
+  display: flex;
+  justify-content: center;
+}
+
+.g-brand img {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  object-fit: contain;
+}
+
+.g-nav-label {
+  margin: 30px 0 25px;
+  padding: 0 11px;
+  color: #d3a9ad;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.g-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  margin: 3px 0;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: #e7cfd0;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.g-nav:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.g-nav.active {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff5ed;
+}
+
+.g-nav-icon {
+  width: 18px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.g-nav-text {
+  flex: 1;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.g-nav-badge {
+  min-width: 22px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.g-side-bottom {
+  margin-top: auto;
+}
+
+.g-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 3px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.g-profile > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.g-profile b,
+.g-profile small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.g-profile b {
+  font-size: 11px;
+}
+
+.g-profile small {
+  margin-top: 3px;
+  color: #d6b5b8;
+  font-size: 10px;
+}
+
+.g-profile > button {
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 20px;
+}
+
+.g-profile-avatar,
+.g-top-initial {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f2d99d, #d7b36a);
+  color: #54101d;
+  font-weight: 800;
+}
+
+/* ---------- MAIN & TOPBAR ---------- */
+.g-main {
+  min-width: 0;
+  padding: 0 32px 40px;
+}
+
+.g-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 72px;
+  border-bottom: 1.5px solid var(--line);
+  color: #9c8e8b;
+  font-size: 11px;
+}
+
+.g-crumb span {
+  margin: 0 9px;
+}
+
+.g-crumb b {
+  color: #4b3435;
+}
+
+.g-top-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.g-top-initial {
+  width: 32px;
+  height: 32px;
+}
+
+.g-menu {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #eadbd2;
+  border-radius: 10px;
+  background: #fffaf5;
+  color: var(--wine);
+  font-size: 20px;
+}
+
+.g-view {
+  padding-top: 28px;
+  animation: gAppear 0.2s ease;
+}
+
+@keyframes gAppear {
+  from { opacity: 0.5; transform: translateY(3px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- JUDUL HALAMAN ---------- */
+.g-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.g-eyebrow {
+  margin: 0 0 8px;
+  color: var(--wine);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.g-heading h1 {
+  margin: 0 0 8px;
+  font: 700 30px Sora, sans-serif;
+  letter-spacing: -0.7px;
+}
+
+.g-heading p:not(.g-eyebrow) {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.g-primary {
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--wine);
+  color: #fff8f0;
+  font-size: 12px;
+  font-weight: 800 !important;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.g-primary:hover {
+  background: #5c0f1e;
+  transform: translateY(-2px);
+}
+
+/* ---------- BANNER ---------- */
+.g-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 220px;
+  margin-bottom: 22px;
+  padding: 32px 44px;
+  overflow: hidden;
+  border-radius: 24px;
+  color: #fffaf2;
+  background-color: #741323;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.1) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 92% 8%, rgba(215, 179, 106, 0.3), transparent 42%),
+    linear-gradient(120deg, #4b101b, #741323 62%, #8e293b);
+  background-size: 18px 18px, 100% 100%, 100% 100%;
+  box-shadow: 0 14px 34px rgba(75, 16, 27, 0.18);
+}
+
+.g-hero-text {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+}
+
+.g-sticker {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px dashed rgba(242, 217, 157, 0.6);
+  border-radius: 20px;
+  color: #f2d99d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.g-hero h2 {
+  margin: 14px 0 10px;
+  font: 700 28px/1.40 Sora, sans-serif;
+}
+
+.g-hero h2 em {
+  color: var(--gold);
+  font-style: normal;
+}
+
+.g-hero p {
+  margin: 0 0 16px;
+  color: #ead2d0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.g-hero-button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 20px;
+  background: #f4e6d6;
+  color: #5c101f;
+  font-size: 12px;
+  font-weight: 800 !important;
+}
+
+.g-mascot {
+  position: absolute;
+  right: -30px;
+  bottom: -5px;
+  width: 410px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 18px rgba(30, 5, 12, 0.35));
+  animation: gFloat 5s ease-in-out infinite;
+}
+
+@keyframes gFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.g-spark {
+  position: absolute;
+  color: #f2d99d;
+  opacity: 0.7;
+  pointer-events: none;
+  animation: gTwinkle 3.4s ease-in-out infinite;
+}
+.g-spark.s1 { top: 18px;    right: 38%; font-size: 15px; }
+.g-spark.s2 { bottom: 26px; right: 44%; font-size: 19px; animation-delay: 1s; }
+.g-spark.s3 { top: 46%;     right: 30%; font-size: 11px; animation-delay: 2s; }
+
+@keyframes gTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50%      { opacity: 0.95; transform: scale(1.15); }
+}
+
+/* ---------- STATISTIK ---------- */
+.g-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.g-stat {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  padding: 20px 16px;
+  overflow: hidden;
+  border: 1px solid #eadbd2;
+  border-radius: 16px;
+  background-color: #fffdf9;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(126, 35, 53, 0.07) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 85% 80%, rgba(126, 35, 53, 0.05) 0 1px, transparent 1.5px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(249, 239, 226, 0.92));
+  background-size: 12px 12px, 15px 15px, 100% 100%;
+  box-shadow: 0 5px 16px rgba(82, 30, 38, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.g-stat::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 4px;
+  border-radius: 0 5px 5px 0;
+  background: var(--wine);
+  opacity: 0.8;
+}
+
+.g-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(82, 30, 38, 0.09);
+  border-color: #d9b9ad;
+}
+
+.g-stat-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  border-radius: 17px;
+  font-size: 25px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 10px rgba(60, 25, 30, 0.05);
+}
+.g-stat-icon.pink   { background: #f8e5e8; color: #781d32; }
+.g-stat-icon.yellow { background: #fbf0d9; color: #a47c2d; }
+.g-stat-icon.green  { background: #e3f0e6; color: #46845e; }
+.g-stat-icon.blue   { background: #e5eef7; color: #5e83a6; }
+
+.g-stat small {
+  display: block;
+  margin-bottom: 5px;
+  color: #927f7e;
+  font-size: 12px;
+}
+
+.g-stat strong {
+  display: block;
+  color: rgb(161, 45, 61);
+  font: 700 25px Sora, sans-serif;
+  line-height: 1.2;
+}
+
+.g-stat p {
+  margin: 5px 0 0;
+  color: #a18e88;
+  font-size: 11px;
+}
+
+/* ---------- PANEL ---------- */
+.g-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.g-panel {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(81, 34, 43, 0.04);
+}
+
+.g-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.g-panel-head h2 {
+  margin: 0 0 5px;
+  color: #321a20;
+  font: 700 17px Sora, sans-serif;
+}
+
+.g-panel-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.g-circle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 20%;
+  background: #f5ede8;
+  color: var(--wine);
+  transition: background 0.2s ease;
+}
+.g-circle:hover { background: #e7cfd0; }
+
+.g-muted {
+  margin: 10px 0;
+  color: var(--muted);
+}
+
+.g-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f3ece8;
+}
+
+.g-row-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 38px;
+  border-radius: 9px;
+  background: #f8e9eb;
+  color: var(--wine);
+  font-size: 16px;
+}
+
+.g-row-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.g-row-copy b {
+  display: block;
+  margin-bottom: 5px;
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.g-row-copy small {
+  display: block;
+  color: #a59591;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.g-status {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.g-status.draft     { background: #f7edda; color: #a27d34; }
+.g-status.progress  {     white-space: nowrap !important;
+    background: #f8e5e8; color: #741323;
+    box-sizing: border-box;
+    border-radius: 20px;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    min-width: 95px;
+    height: 26px;
+    padding: 5px 16px;
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex; }
+.g-status.completed { background: #e4f1e7; color: #42815a; }
+
+/* Pengumpulan terlambat */
+.g-status.late {
+  background: #f8e5e8;
+  color: #a62639;
+  box-sizing: border-box;
+  border-radius: 20px;
+  flex-shrink: 0;
+  padding: 5px 12px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.g-hint {
+  margin: 14px 0 0;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #fbf2dc;
+  color: #8c6e3b;
+  font-size: 11px;
+}
+
+.g-class {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 13px 15px;
+  border: 1px solid #f0e6df;
+  border-radius: 12px;
+  background: #fbf6ed;
+}
+
+.g-class b {
+  display: block;
+  color: #4b101b;
+  font-size: 13px;
+}
+
+.g-class small {
+  display: block;
+  margin-top: 4px;
+  color: #a18e88;
+  font-size: 10px;
+}
+
+.g-class-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  font-size: 10px;
+}
+
+.g-class-meta span { color: #8e7e7a; }
+
+.g-class-meta code {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--wine);
+  font-weight: 700;
+}
+
+/* ---------- HALAMAN "SEGERA HADIR" ---------- */
+.g-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  text-align: center;
+}
+
+.g-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  border-radius: 20px;
+  background: #f8e8eb;
+  color: var(--wine);
+  font-size: 27px;
+}
+
+.g-empty h3 {
+  margin: 0 0 8px;
+  color: #4b101b;
+  font: 700 17px Sora, sans-serif;
+}
+
+.g-empty p {
+  max-width: 380px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ---------- DIALOG & TOAST ---------- */
+.g-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(30, 15, 18, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.g-dialog {
+  width: min(440px, 100%);
+  padding: 26px;
+  border-radius: 16px;
+  background: #fffdf9;
+  box-shadow: 0 20px 60px rgba(35, 15, 18, 0.2);
+  color: #2b1a1d;
+}
+
+.g-dialog h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.g-dialog > p {
+  margin: 6px 0 0;
+  color: #806f70;
+  font-size: 13px;
+}
+
+.g-dialog-account {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 14px 16px;
+  border: 1px solid #f0e6df;
+  border-radius: 12px;
+  background: #fbf6ed;
+}
+
+.g-dialog-account strong {
+  display: block;
+  color: #4b101b;
+  font-size: 13px;
+}
+
+.g-dialog-account small {
+  display: block;
+  margin-top: 4px;
+  color: #a18e88;
+  font-size: 11px;
+}
+
+.g-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #eadfd9;
+}
+
+.g-btn-ghost,
+.g-btn-solid {
+  padding: 9px 17px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.g-btn-ghost { border: 1px solid #dfd2cb; background: #fff; color: #741323; font-weight: 650 !important; }
+.g-btn-solid { border: 1px solid var(--wine); background: var(--wine); color: #fff; }
+.g-btn-ghost:disabled,
+.g-btn-solid:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.g-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10000;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #4b101b;
+  color: #fffaf2;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(43, 26, 29, 0.25);
+}
+
+.g-sidebar-backdrop {
+  display: none;
+}
+
+/* ---------- RESPONSIF ---------- */
+@media (max-width: 1100px) {
+  .g-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-mascot { width: 160px; right: 20px; }
+}
+
+@media (max-width: 900px) {
+  .g-columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .g-layout { grid-template-columns: minmax(0, 1fr); }
+
+  .g-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 245px;
+    max-width: 85vw;
+    transform: translateX(-105%);
+    box-shadow: 10px 0 30px rgba(40, 10, 18, 0.18);
+    transition: transform 0.24s ease;
+  }
+  .g-sidebar.open { transform: translateX(0); }
+
+  .g-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: block;
+    border: 0;
+    background: rgba(30, 15, 18, 0.4);
+  }
+
+  .g-menu { display: inline-flex; align-items: center; justify-content: center; }
+  .g-main { padding: 0 18px 32px; }
+  .g-heading { flex-direction: column; align-items: flex-start; }
+  .g-hero { padding: 26px 22px; }
+  .g-mascot { display: none; }
+  .g-stats { grid-template-columns: minmax(0, 1fr); }
+}
+
+.g-checking {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background: #fbf7ee;
+  color: #741323;
+  font: 600 13px "Plus Jakarta Sans", sans-serif;
+}
+
+/* =========================================
+   NASKAH GURU — RAPATKAN KONTEN KE KIRI
+   ========================================= */
+
+/* kalahkan aturan global `main { display:flex; padding... }` dari murid.css */
+.g-layout main.g-main {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 32px 40px;
+}
+
+/* semua halaman (dashboard, kelas, tugas, dst.) selebar kontainer, mulai dari kiri */
+.g-layout .g-view {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 28px 0 0;
+  align-self: stretch;
+}
+
+.g-layout .g-view > * {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.g-layout .g-heading,
+.g-layout .g-hero,
+.g-layout .g-stats,
+.g-layout .g-columns,
+.g-layout .g-panel {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* topbar juga dikunci agar sejajar dengan isi */
+.g-layout .g-topbar {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 760px) {
+  .g-layout main.g-main {
+    padding: 0 18px 32px;
+  }
+}
+
+/* =========================================
+   NASKAH GURU — KELAS SAYA
+   ========================================= */
+
+/* ---------- toolbar pencarian ---------- */
+.g-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.g-search {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  outline: none;
+  background: #fff;
+  color: #332326;
+  font: inherit;
+  font-size: 12px;
+}
+
+.g-search:focus {
+  border-color: #c4857f;
+  box-shadow: 0 0 0 4px rgba(116, 19, 35, 0.07);
+}
+
+.g-toolbar-count {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- kartu kelas ---------- */
+.g-class-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.g-class-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 22px 22px 22px 26px;
+  overflow: hidden;
+  border: 1px solid #eadbd2;
+  border-radius: 16px;
+  background-color: #fffdf9;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(126, 35, 53, 0.07) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 85% 80%, rgba(126, 35, 53, 0.05) 0 1px, transparent 1.5px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(249, 239, 226, 0.92));
+  background-size: 12px 12px, 15px 15px, 100% 100%;
+  box-shadow: 0 5px 16px rgba(82, 30, 38, 0.04);
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.g-class-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 4px;
+  border-radius: 0 5px 5px 0;
+  background: var(--wine);
+  opacity: 0.8;
+}
+
+.g-class-card:hover,
+.g-class-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(82, 30, 38, 0.09);
+  border-color: #d9b9ad;
+}
+
+.g-class-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.g-class-card-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: #f8e5e8;
+  color: #781d32;
+  font-size: 22px;
+}
+
+.g-class-card h3 {
+  margin: 0 0 4px;
+  color: rgb(161, 45, 61);
+  font: 700 17px Sora, sans-serif;
+}
+
+.g-class-card-top small {
+  color: #a18e88;
+  font-size: 11px;
+}
+
+.g-class-card-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.g-class-card-stats > div {
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: rgba(251, 246, 237, 0.9);
+  text-align: center;
+}
+
+.g-class-card-stats strong {
+  display: block;
+  color: #4b101b;
+  font: 700 18px Sora, sans-serif;
+}
+
+.g-class-card-stats small {
+  display: block;
+  margin-top: 3px;
+  color: #a18e88;
+  font-size: 9px;
+}
+
+.g-class-card-code {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px dashed #eadbd2;
+}
+
+.g-class-card-code span {
+  flex: 1;
+  color: #a18e88;
+  font-size: 10px;
+}
+
+.g-class-card-code code {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #fbf2dc;
+  color: var(--wine);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.g-class-card-code button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: #f5ede8;
+  color: var(--wine);
+  font-size: 14px;
+}
+
+.g-class-card-code button:hover {
+  background: #e7cfd0;
+}
+
+/* ---------- detail kelas ---------- */
+.g-back {
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  border: 1px solid #eadbd2;
+  border-radius: 10px;
+  background: #fffaf5;
+  color: var(--wine);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.g-back:hover {
+  background: #f5e8e3;
+}
+
+.g-class-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+  padding: 28px 34px;
+  overflow: hidden;
+  border-radius: 24px;
+  color: #fffaf2;
+  background-color: #741323;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.1) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 92% 8%, rgba(215, 179, 106, 0.3), transparent 42%),
+    linear-gradient(120deg, #4b101b, #741323 62%, #8e293b);
+  background-size: 18px 18px, 100% 100%, 100% 100%;
+  box-shadow: 0 14px 34px rgba(75, 16, 27, 0.18);
+}
+
+.g-class-hero h1 {
+  margin: 12px 0 6px;
+  font: 700 30px Sora, sans-serif;
+  letter-spacing: -0.5px;
+}
+
+.g-class-hero p {
+  margin: 0;
+  color: #ead2d0;
+  font-size: 14px;
+}
+
+.g-class-hero-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.g-hero-ghost {
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fffaf2;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.g-hero-ghost:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.g-hero-ghost.danger:hover {
+  background: rgba(229, 72, 77, 0.4);
+}
+
+.g-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.g-detail-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.g-student-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f9d6dc, #e89aab);
+  color: #6b1425;
+  font-weight: 800;
+}
+
+.g-doc-count {
+  flex-shrink: 0;
+  color: #8e7e7a;
+  font-size: 11px;
+}
+
+.g-code-box {
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  border: 1.5px dashed #e0c9a0;
+  border-radius: 14px;
+  background: #fbf2dc;
+}
+
+.g-code-box code {
+  color: var(--wine);
+  font: 800 26px Sora, sans-serif;
+  letter-spacing: 2px;
+}
+
+.g-code-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.g-code-actions button {
+  flex: 1;
+}
+
+.g-task {
+  padding: 12px 14px;
+  margin-top: 8px;
+  border: 1px solid #f0e6df;
+  border-radius: 12px;
+  background: #fbf6ed;
+}
+
+.g-task b {
+  display: block;
+  color: #4b101b;
+  font-size: 12px;
+}
+
+.g-task small {
+  display: block;
+  margin-top: 4px;
+  color: #a18e88;
+  font-size: 10px;
+}
+
+/* ---------- form di dialog ---------- */
+.g-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 18px;
+}
+
+.g-field label {
+  color: #5a2630;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.g-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #dfd2cb;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #2b1a1d;
+  font: inherit;
+  font-size: 13px;
+}
+
+.g-field input:focus {
+  border-color: var(--wine);
+  box-shadow: 0 0 0 3px rgba(116, 19, 35, 0.08);
+}
+
+/* ---------- responsif ---------- */
+@media (max-width: 1100px) {
+  .g-class-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .g-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .g-class-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .g-class-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 22px;
+  }
+}
+
+/* =========================================
+   NASKAH GURU — TUGAS
+   ========================================= */
+
+.g-select {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  outline: none;
+  background: #fff;
+  color: #332326;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.g-select:focus {
+  border-color: #c4857f;
+}
+
+.g-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- chip filter ---------- */
+.g-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.g-chips button {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fffdf9;
+  color: #806f70;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.g-chips button:hover {
+  background: #f8eeee;
+  color: var(--wine);
+}
+
+.g-chips button.active {
+  border-color: var(--wine);
+  background: var(--wine);
+  color: #fffaf2;
+}
+
+/* ---------- kartu tugas ---------- */
+.g-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.g-task-card {
+  position: relative;
+  isolation: isolate;
+  padding: 20px 22px 18px 28px;
+  overflow: hidden;
+  border: 1px solid #eadbd2;
+  border-radius: 16px;
+  background-color: #fffdf9;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(126, 35, 53, 0.07) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 85% 80%, rgba(126, 35, 53, 0.05) 0 1px, transparent 1.5px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(249, 239, 226, 0.92));
+  background-size: 12px 12px, 15px 15px, 100% 100%;
+  box-shadow: 0 5px 16px rgba(82, 30, 38, 0.04);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.g-task-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 4px;
+  border-radius: 0 5px 5px 0;
+  background: var(--wine);
+  opacity: 0.8;
+}
+
+.g-task-card:hover {
+  box-shadow: 0 10px 24px rgba(82, 30, 38, 0.09);
+  border-color: #d9b9ad;
+}
+
+.g-task-card-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.g-task-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #fbf0d9;
+  color: #a47c2d;
+  font-size: 23px;
+}
+
+.g-task-icon.late {
+  background: #f8e5e8;
+  color: #781d32;
+}
+
+.g-task-card-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.g-task-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.g-tag {
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #e5eef7;
+  color: #46688c;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.g-due {
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #e4f1e7;
+  color: #42815a;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.g-due.soon {
+  background: #f7edda;
+  color: #a27d34;
+}
+
+.g-due.late {
+  background: #f8e6e9;
+  color: #a12c41;
+}
+
+.g-task-card-copy h3 {
+  margin: 0 0 6px;
+  color: rgb(161, 45, 61);
+  font: 700 17px Sora, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.g-task-card-copy p {
+  margin: 0 0 8px;
+  color: #8e7e7a;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.g-task-card-copy small {
+  color: #a18e88;
+  font-size: 11px;
+}
+
+.g-task-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.g-task-actions button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 9px;
+  background: #f5ede8;
+  color: var(--wine);
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.g-task-actions button:hover {
+  background: #e7cfd0;
+}
+
+.g-task-actions button.danger:hover {
+  background: #f8d4d8;
+  color: #b42335;
+}
+
+/* ---------- progres pengumpulan ---------- */
+.g-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed #eadbd2;
+}
+
+.g-progress {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f0e6df;
+}
+
+.g-progress span {
+  display: block;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #d7b36a, #46845e);
+  transition: width 0.4s ease;
+}
+
+.g-progress-row small {
+  color: #8e7e7a;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.g-link {
+  border: 0;
+  background: none;
+  color: var(--wine);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.g-link:hover {
+  text-decoration: underline;
+}
+
+.g-submissions {
+  margin-top: 12px;
+  padding: 6px 14px;
+  border: 1px solid #f0e6df;
+  border-radius: 12px;
+  background: rgba(251, 246, 237, 0.9);
+  animation: gAppear 0.2s ease;
+}
+
+.g-submission {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0e6df;
+}
+
+.g-submission:last-child {
+  border-bottom: 0;
+}
+
+/* ---------- form di dialog ---------- */
+.g-dialog-wide {
+  width: min(520px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.g-field select,
+.g-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dfd2cb;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #2b1a1d;
+  font: inherit;
+  font-size: 13px;
+}
+
+.g-field select {
+  min-height: 44px;
+  padding-top: 0;
+  padding-bottom: 0;
+  cursor: pointer;
+}
+
+.g-field textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.g-field select:focus,
+.g-field textarea:focus {
+  border-color: var(--wine);
+  box-shadow: 0 0 0 3px rgba(116, 19, 35, 0.08);
+}
+
+.g-field small {
+  align-self: flex-end;
+  color: #a18e88;
+  font-size: 10px;
+}
+
+/* ---------- responsif ---------- */
+@media (max-width: 760px) {
+  .g-toolbar {
+    flex-wrap: wrap;
+  }
+  .g-task-card-main {
+    flex-wrap: wrap;
+  }
+  .g-task-actions {
+    margin-left: auto;
+  }
+  .g-progress-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   NASKAH GURU — TINJAU NASKAH
+   ========================================= */
+
+/* ---------- kartu naskah di daftar ---------- */
+.g-doc-card .g-class-card-top h3 {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.g-doc-assignment {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #fbf6ed;
+  color: #8e7e7a;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.g-doc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px dashed #eadbd2;
+}
+
+.g-doc-foot small {
+  color: #a18e88;
+  font-size: 10px;
+}
+
+/* ---------- layout pembaca ---------- */
+.g-review-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  align-items: start;
+}
+
+.g-reader {
+  min-width: 0;
+  padding: 28px 20px;
+  overflow-x: auto;
+  border-radius: 14px;
+  background: #f1eae3;
+}
+
+.g-paper {
+  max-width: 794px;
+  min-height: 600px;
+  margin: 0 auto;
+  padding: 64px 72px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 6px 24px rgba(75, 16, 27, 0.08);
+}
+
+.g-review-side {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+/* ---------- isi naskah (read-only) ---------- */
+.g-paper .g-reader-content {
+  outline: none;
+  color: #392b2c;
+  font: 400 14px/1.9 "Plus Jakarta Sans", sans-serif;
+  overflow-wrap: break-word;
+}
+
+.g-paper .g-reader-content p {
+  margin: 0 0 12px;
+}
+
+.g-paper .g-reader-content h1,
+.g-paper .g-reader-content h2,
+.g-paper .g-reader-content h3,
+.g-paper .g-reader-content h4 {
+  margin: 18px 0 10px;
+  line-height: 1.4;
+}
+
+.g-paper .g-reader-content ul,
+.g-paper .g-reader-content ol {
+  padding-left: 28px;
+  margin: 8px 0 16px;
+}
+
+.g-paper .g-reader-content blockquote {
+  margin: 16px 0;
+  padding: 12px 18px;
+  border-left: 4px solid #9a3546;
+  border-radius: 0 8px 8px 0;
+  background: #faf0eb;
+  color: #725b5d;
+}
+
+.g-paper .g-reader-content a {
+  color: var(--wine);
+  text-decoration: underline;
+}
+
+.g-paper .g-reader-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.g-paper .g-reader-content table {
+  width: 100%;
+  margin: 12px 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.g-paper .g-reader-content th,
+.g-paper .g-reader-content td {
+  padding: 8px 10px;
+  border: 1px solid #b9a9a2;
+  vertical-align: top;
+}
+
+.g-paper .g-reader-content th {
+  background: #f5e9e5;
+  color: var(--wine);
+}
+
+/* ---------- highlight komentar ---------- */
+.g-paper .g-cmt {
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.2s ease, outline-color 0.2s ease;
+}
+
+.g-paper .g-cmt.pending {
+  background: #fbe9b0;
+  border-bottom: 2px solid #d7b36a;
+}
+
+.g-paper .g-cmt.accepted {
+  background: #dcefe2;
+  border-bottom: 2px solid #46845e;
+}
+
+.g-paper .g-cmt.declined {
+  background: #f1ebe7;
+  border-bottom: 2px dashed #b9a9a2;
+  color: #8e7e7a;
+}
+
+.g-paper .g-cmt.active {
+  outline: 2px solid var(--wine);
+  outline-offset: 1px;
+}
+
+/* ---------- pemilih teks & composer ---------- */
+.g-select-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid #e8d9b5;
+  border-radius: 12px;
+  background: #fbf2dc;
+}
+
+.g-select-bar small {
+  color: #8c6e3b;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.g-select-bar q {
+  color: #4b101b;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.g-composer {
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid #eadbd2;
+  border-radius: 12px;
+  background: #fbf6ed;
+}
+
+.g-composer blockquote,
+.g-cmt-item blockquote {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-left: 3px solid #d7b36a;
+  border-radius: 0 8px 8px 0;
+  background: #fff;
+  color: #8c6e3b;
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.g-composer textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dfd2cb;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #2b1a1d;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.g-composer textarea:focus {
+  border-color: var(--wine);
+  box-shadow: 0 0 0 3px rgba(116, 19, 35, 0.08);
+}
+
+.g-composer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.g-composer-actions small {
+  margin-right: auto;
+  color: #a18e88;
+  font-size: 10px;
+}
+
+.g-composer-actions button,
+.g-select-bar button {
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+/* ---------- daftar komentar ---------- */
+.g-cmt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.g-cmt-item {
+  padding: 14px;
+  border: 1px solid #f0e6df;
+  border-left: 4px solid #d7b36a;
+  border-radius: 12px;
+  background: #fffdf9;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.g-cmt-item.accepted { border-left-color: #46845e; }
+.g-cmt-item.declined { border-left-color: #b9a9a2; }
+
+.g-cmt-item:hover {
+  box-shadow: 0 6px 16px rgba(82, 30, 38, 0.08);
+}
+
+.g-cmt-item.active {
+  border-color: var(--wine);
+  box-shadow: 0 0 0 2px rgba(116, 19, 35, 0.12);
+}
+
+.g-cmt-item p {
+  margin: 0 0 10px;
+  color: #332326;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.g-cmt-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.g-cmt-meta small {
+  margin-right: auto;
+  color: #a18e88;
+  font-size: 10px;
+}
+
+.g-cmt-meta button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 8px;
+  background: #f5ede8;
+  color: var(--wine);
+  font-size: 12px;
+}
+
+.g-cmt-meta button:hover {
+  background: #f8d4d8;
+  color: #b42335;
+}
+
+.g-cmt-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.g-cmt-badge.pending  { background: #f7edda; color: #a27d34; }
+.g-cmt-badge.accepted { background: #e4f1e7; color: #42815a; }
+.g-cmt-badge.declined { background: #f1ebe7; color: #8e7e7a; }
+
+.g-cmt-sim {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #eadbd2;
+}
+
+.g-cmt-sim small {
+  margin-right: auto;
+  color: #a18e88;
+  font-size: 10px;
+}
+
+.g-cmt-sim button {
+  padding: 5px 10px;
+  border: 1px solid #eadbd2;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--wine);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.g-cmt-sim button:hover {
+  background: #f5e8e3;
+}
+
+/* ---------- responsif ---------- */
+@media (max-width: 1100px) {
+  .g-review-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .g-review-side {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .g-paper {
+    padding: 32px 24px;
+  }
+}
+
+/* =========================================
+   NASKAH GURU — WORKSPACE TINJAUAN
+   ========================================= */
+
+.g-ws-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.g-ws-head .g-back {
+  margin: 0;
+}
+
+.g-ws-title {
+  flex: 1;
+  min-width: 220px;
+}
+
+.g-ws-title h1 {
+  margin: 8px 0 4px;
+  color: #4b101b;
+  font: 700 22px Sora, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.g-ws-title p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.g-ws-title .g-sticker {
+  border-color: rgba(164, 124, 45, 0.5);
+  background: #fbf2dc;
+  color: #8c6e3b;
+}
+
+.g-ws-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.g-ws-dirty {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #e7f2e8;
+  color: #46845e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.g-ws-dirty.on {
+  background: #f7edda;
+  color: #a27d34;
+}
+
+.g-ws-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  align-items: start;
+}
+
+.g-ws-grid.collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.g-ws-grid.collapsed .g-review-side {
+  display: none;
+}
+
+/* ---------- kartu workspace ---------- */
+.g-ws {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #eaded5;
+  border-radius: 18px;
+  background-color: #fffdf9;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(116, 19, 35, 0.035) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 80% 70%, rgba(150, 115, 70, 0.035) 0 1px, transparent 1.5px);
+  background-size: 13px 13px, 17px 17px;
+  box-shadow: 0 10px 30px rgba(75, 16, 27, 0.045);
+}
+
+.g-ws-tools {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  margin: -24px -24px 0;
+  padding: 0 24px;
+  border-radius: 18px 18px 0 0;
+  background: #fffdf9;
+  border-bottom: 1px solid #eee4df;
+  box-shadow: 0 6px 14px rgba(75, 16, 27, 0.05);
+}
+
+/* ---------- menubar ---------- */
+.g-ws-menubar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 42px;
+  padding: 4px 0;
+  border-bottom: 1px solid #eee4df;
+}
+
+.g-ws-menu {
+  position: relative;
+}
+
+.g-ws-menu > button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #514044;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.g-ws-menu > button:hover,
+.g-ws-menu > button.open {
+  background: #f4e9e5;
+  color: var(--wine);
+}
+
+.g-ws-dropdown {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  z-index: 100;
+  width: 240px;
+  padding: 7px;
+  border: 1px solid #eadbd7;
+  border-radius: 11px;
+  background: #fffdfb;
+  box-shadow: 0 12px 30px rgba(55, 25, 30, 0.13);
+}
+
+.g-ws-dropdown > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  padding: 10px 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #493438;
+  font-size: 12px;
+  text-align: left;
+}
+
+.g-ws-dropdown > button:hover {
+  background: #f8eeea;
+  color: var(--wine);
+}
+
+.g-ws-dropdown small {
+  color: #a18d88;
+  font-size: 11px;
+}
+
+.g-ws-sep {
+  height: 1px;
+  margin: 5px 4px;
+  background: #eee4df;
+}
+
+.g-ws-zoom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px;
+}
+
+.g-ws-zoom strong {
+  min-width: 48px;
+  color: var(--wine);
+  font-size: 13px;
+  text-align: center;
+}
+
+.g-ws-zoom button {
+  width: 30px;
+  height: 28px;
+  border: 1px solid #eadbd2;
+  border-radius: 7px;
+  background: #fffaf6;
+  color: var(--wine);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.g-ws-zoom button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.g-ws-zoom-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 0 7px 8px;
+}
+
+.g-ws-zoom-presets button {
+  padding: 7px 3px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #493438;
+  font-size: 11px;
+}
+
+.g-ws-zoom-presets button:hover {
+  background: #f8eeea;
+}
+
+.g-ws-zoom-presets button.selected {
+  background: #f2e2dc;
+  color: var(--wine);
+  font-weight: 800;
+}
+
+/* ---------- toolbar ---------- */
+.g-ws-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 12px 0;
+}
+
+.g-ws-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.g-ws-divider {
+  width: 1px;
+  height: 25px;
+  margin: 0 2px;
+  background: #e8dcd5;
+}
+
+.g-ws-toolbar button {
+  min-width: 36px;
+  height: 35px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #f7efe7;
+  color: #5c2630;
+  font-size: 12px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.g-ws-toolbar button:hover:not(:disabled) {
+  background: #f0dfd4;
+  border-color: #e5cfc2;
+}
+
+.g-ws-toolbar button.is-active {
+  background: #ead4c9;
+  border-color: #d9b9ad;
+  color: var(--wine);
+}
+
+.g-ws-toolbar button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.g-ws-toolbar select {
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid #e5d5d0;
+  border-radius: 7px;
+  outline: none;
+  background: #fffaf6;
+  color: #351f23;
+  font: inherit;
+  font-size: 12px;
+}
+
+.g-ws-toolbar select:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.g-ws-color {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e5d5d0;
+  border-radius: 7px;
+  background: #fffaf6;
+  color: var(--wine);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.g-ws-color input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ---------- ruler ---------- */
+.g-ruler {
+  position: relative;
+  height: 28px;
+  margin: 2px auto 10px;
+  overflow: hidden;
+  border: 1px solid #e2d8d0;
+  border-radius: 6px;
+  background: #fffdf9;
+  user-select: none;
+}
+
+.g-ruler-margin {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #f3e8df;
+}
+
+.g-ruler-tick {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  background: #b9a99b;
+  transform: translateX(-0.5px);
+}
+.g-ruler-tick.quarter { height: 4px; opacity: 0.7; }
+.g-ruler-tick.half    { height: 7px; }
+.g-ruler-tick.cm      { height: 11px; background: #8c7468; }
+
+.g-ruler-num {
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+  color: #806e62;
+  font: 600 9px/1 "Plus Jakarta Sans", sans-serif;
+  pointer-events: none;
+}
+
+.g-ruler-handle {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid var(--wine);
+}
+
+/* ---------- kertas A4 ---------- */
+.g-stage {
+  min-width: 0;
+  margin-top: 12px;
+  padding: 30px 20px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #f1eae3;
+}
+
+.g-stage .g-ws-editable {
+  box-sizing: border-box;
+  width: 794px;
+  min-width: 794px;
+  min-height: 1123px;
+  margin: 0 auto;
+  padding: 0 96px;
+  outline: none;
+  background: #fff;
+  color: #392b2c;
+  font: 400 14px/1.8 "Plus Jakarta Sans", sans-serif;
+  overflow-wrap: break-word;
+}
+
+.g-stage .rm-pagination-gap {
+  background: #f1eae3 !important;
+}
+
+.g-stage .g-ws-editable p { margin: 0 0 12px; }
+.g-stage .g-ws-editable h1 { margin: 20px 0 12px; font-size: 2em; line-height: 1.3; }
+.g-stage .g-ws-editable h2 { margin: 18px 0 10px; font-size: 1.7em; line-height: 1.35; }
+.g-stage .g-ws-editable h3 { margin: 16px 0 9px; font-size: 1.45em; }
+.g-stage .g-ws-editable h4 { margin: 14px 0 8px; font-size: 1.25em; }
+.g-stage .g-ws-editable ul,
+.g-stage .g-ws-editable ol { margin: 8px 0 16px; padding-left: 28px; }
+.g-stage .g-ws-editable img { max-width: 100%; height: auto; }
+.g-stage .g-ws-editable a { color: var(--wine); text-decoration: underline; }
+.g-stage .g-ws-editable sup { font-size: 0.75em; line-height: 0; vertical-align: super; }
+.g-stage .g-ws-editable sub { font-size: 0.75em; line-height: 0; vertical-align: sub; }
+.g-stage .g-ws-editable mark { padding: 0 2px; border-radius: 3px; color: inherit; }
+
+.g-stage .g-ws-editable blockquote {
+  margin: 16px 0;
+  padding: 12px 18px;
+  border-left: 4px solid #9a3546;
+  border-radius: 0 8px 8px 0;
+  background: #faf0eb;
+  color: #725b5d;
+}
+
+.g-stage .g-ws-editable table {
+  width: 100%;
+  margin: 12px 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.g-stage .g-ws-editable th,
+.g-stage .g-ws-editable td {
+  padding: 8px 10px;
+  border: 1px solid #b9a9a2;
+  vertical-align: top;
+}
+
+.g-stage .g-ws-editable th { background: #f5e9e5; color: var(--wine); }
+
+.g-stage .g-ws-editable [data-type="page-break"] {
+  position: relative;
+  display: block;
+  min-height: 24px;
+  margin: 0;
+  user-select: none;
+}
+
+.g-stage .g-ws-editable [data-type="page-break"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11px;
+  border-top: 2px dashed #d7b36a;
+}
+
+/* ---------- tanda revisi ---------- */
+.sg-insert {
+  border-bottom: 2px solid #46845e;
+  border-radius: 2px;
+  background: #dcefe2;
+  color: #1f5f3a;
+}
+
+.sg-delete {
+  border-radius: 2px;
+  background: #fbe3e6;
+  color: #a12c41;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.sg-format {
+  border-bottom: 2px dotted #5e83a6;
+  background: rgba(94, 131, 166, 0.12);
+}
+
+.sg-format[data-sg-on="false"] {
+  background: rgba(215, 179, 106, 0.22);
+  border-bottom-color: #c39a4b;
+}
+
+.sg-format[data-sg-kind="bold"][data-sg-on="true"]        { font-weight: 700; }
+.sg-format[data-sg-kind="italic"][data-sg-on="true"]      { font-style: italic; }
+.sg-format[data-sg-kind="underline"][data-sg-on="true"]   { text-decoration: underline; }
+.sg-format[data-sg-kind="strike"][data-sg-on="true"]      { text-decoration: line-through; }
+.sg-format[data-sg-kind="superscript"][data-sg-on="true"] { font-size: 0.75em; vertical-align: super; }
+.sg-format[data-sg-kind="subscript"][data-sg-on="true"]   { font-size: 0.75em; vertical-align: sub; }
+.sg-format[data-sg-kind="highlight"][data-sg-on="true"]   { background: #fff2a8; }
+
+.sg.sg-flash {
+  outline: 2px solid var(--wine);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ---------- highlight komentar di workspace ---------- */
+.g-stage .g-cmt { border-radius: 3px; cursor: pointer; }
+.g-stage .g-cmt.pending  { background: #fbe9b0; border-bottom: 2px solid #d7b36a; }
+.g-stage .g-cmt.accepted { background: #dcefe2; border-bottom: 2px solid #46845e; }
+.g-stage .g-cmt.declined { background: #f1ebe7; border-bottom: 2px dashed #b9a9a2; color: #8e7e7a; }
+.g-stage .g-cmt.active   { outline: 2px solid var(--wine); outline-offset: 1px; }
+
+/* ---------- penghitung ---------- */
+.g-ws-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #eee4df;
+}
+
+.g-ws-counts span {
+  padding: 6px 14px;
+  border: 1px solid #eadbd2;
+  border-radius: 20px;
+  background: #fdfaf7;
+  color: var(--wine);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ---------- panel kanan ---------- */
+.g-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f5ede8;
+}
+
+.g-tabs button {
+  flex: 1;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #806f70;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.g-tabs button span {
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 20px;
+  background: rgba(116, 19, 35, 0.1);
+  font-size: 10px;
+}
+
+.g-tabs button.active {
+  background: #fff;
+  color: var(--wine);
+  box-shadow: 0 2px 8px rgba(75, 16, 27, 0.08);
+}
+
+.g-sg-item {
+  padding: 14px;
+  border: 1px solid #f0e6df;
+  border-left: 4px solid #5e83a6;
+  border-radius: 12px;
+  background: #fffdf9;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.g-sg-item.insert  { border-left-color: #46845e; }
+.g-sg-item.delete  { border-left-color: #c4364e; }
+.g-sg-item.replace { border-left-color: #d7b36a; }
+
+.g-sg-item:hover { box-shadow: 0 6px 16px rgba(82, 30, 38, 0.08); }
+
+.g-sg-item.active {
+  border-color: var(--wine);
+  box-shadow: 0 0 0 2px rgba(116, 19, 35, 0.12);
+}
+
+.g-sg-item p {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.g-sg-del { color: #a12c41; text-decoration: line-through; }
+.g-sg-ins { color: #1f5f3a; }
+.g-sg-fmt { color: #46688c; }
+
+/* ---------- responsif ---------- */
+@media (max-width: 1100px) {
+  .g-ws-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* =========================================
+   NASKAH GURU — KARTU NASKAH SEDERHANA
+   ========================================= */
+
+.g-doc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.g-doc {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.g-doc:hover,
+.g-doc:focus-visible {
+  border-color: var(--wine);
+  box-shadow: 0 5px 7px rgba(60, 64, 67, 0.15);
+}
+
+.g-doc-preview {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 150px;
+  padding: 10px 0 0;
+  overflow: hidden;
+  border-bottom: 1px solid #e8e1dc;
+  background: #fff;
+}
+
+.g-doc-paper {
+  width: 72%;
+  height: 240px;
+  overflow: hidden;
+  border: 1px solid #f0ece8;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.g-doc-paper-content {
+  width: 100%;
+  padding: 12px 10px;
+  color: #382a2c;
+  font-family: Arial, sans-serif;
+  font-size: 5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.g-doc-paper-content * {
+  max-width: 100% !important;
+  margin: 0 0 4px !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+.g-doc-paper-content img {
+  max-height: 70px !important;
+  width: auto !important;
+}
+
+.g-doc-body {
+  flex: 1;
+  padding: 14px 16px 12px;
+}
+
+.g-doc-body h3 {
+  margin: 0 0 6px;
+  overflow: hidden;
+  color: #382a2c;
+  font: 700 15px/1.4 "Plus Jakarta Sans", sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.g-doc-body p {
+  margin: 0;
+  color: #8e817d;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.g-doc-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid #eee5df;
+}
+
+.g-doc-bottom small {
+  color: #9a8c87;
+  font-size: 11px;
+}
+
+@media (max-width: 1100px) {
+  .g-doc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .g-doc-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* =========================================
+   NASKAH GURU — PANEL REVISI GAYA PANEL NARA
+   ========================================= */
+
+/* kolom workspace | panel, sama seperti editor-layout murid */
+.g-layout .g-ws-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 340px !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+  width: 100%;
+  max-width: 100%;
+}
+
+.g-layout .g-ws-grid.collapsed {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/* workspace dilarang melebar melewati kolomnya */
+.g-layout .g-ws {
+  width: 100%;
+  min-width: 0 !important;
+  max-width: 100%;
+  overflow-x: clip;   /* clip tidak merusak sticky toolbar */
+}
+
+.g-layout .g-stage {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* panel kanan: kartu seperti panel Nara */
+.g-layout .g-review-side {
+  position: static;
+  top: auto;
+  max-height: none;
+  min-width: 0;
+  overflow: visible;
+  display: flex;
+}
+
+.g-layout .g-review-side > .g-panel {
+  width: 100%;
+  padding: 22px;
+  border: 1px solid #eaded5;
+  border-radius: 18px;
+  background-color: #fffaf3;
+  background-image:
+    radial-gradient(circle at 90% 10%, rgba(215, 179, 106, 0.12), transparent 40%),
+    linear-gradient(160deg, #fffaf3, #fff);
+  box-shadow: 0 10px 30px rgba(75, 16, 27, 0.045);
+}
+
+/* isi panel tetap bisa digulir kalau panjang */
+.g-layout .g-review-side .g-cmt-list {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* tombol tab mengikuti gaya tombol saran Nara */
+.g-layout .g-tabs {
+  margin-bottom: 16px;
+  padding: 4px;
+  border: 1px solid #eadbd2;
+  background: #fff;
+}
+
+.g-layout .g-tabs button.active {
+  background: var(--wine);
+  color: #fffaf2;
+  box-shadow: none;
+}
+
+.g-layout .g-tabs button.active span {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* layar sempit: panel pindah ke bawah */
+@media (max-width: 1000px) {
+  .g-layout .g-ws-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* =========================================
+   NASKAH GURU — HEADER WORKSPACE LEGA
+   ========================================= */
+
+.g-layout .g-ws-head {
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.g-layout .g-ws-title {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.g-layout .g-ws-title .g-back {
+  display: inline-block;
+  margin: 0 0 14px;
+}
+
+.g-layout .g-ws-title h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.g-layout .g-ws-title p {
+  max-width: 640px;
+  line-height: 1.6;
+}
+
+.g-layout .g-ws-actions {
+  flex-shrink: 0;
+  justify-content: flex-end;
+}
+
+/* =========================================
+   NASKAH GURU — PENGATURAN
+   ========================================= */
+
+.g-profile-avatar,
+.g-top-initial {
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* ---------- banner ---------- */
+.g-set-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 230px;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  min-height: 230px;
+  margin-bottom: 16px;
+  padding: 34px 44px;
+  overflow: hidden;
+  border-radius: 24px;
+  color: #fffaf2;
+  background-color: #741323;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.1) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 92% 8%, rgba(215, 179, 106, 0.3), transparent 42%),
+    linear-gradient(120deg, #4b101b, #741323 62%, #8e293b);
+  background-size: 18px 18px, 100% 100%, 100% 100%;
+  box-shadow: 0 14px 34px rgba(75, 16, 27, 0.18);
+}
+
+.g-set-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.g-set-avatar {
+  display: grid;
+  place-items: center;
+  width: 124px;
+  height: 124px;
+  border: 5px solid #fffaf2;
+  border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
+  font: 700 48px Sora, sans-serif;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  transition: transform 0.3s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.g-set-avatar:hover {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.g-set-badge {
+  position: absolute;
+  right: -4px;
+  bottom: 4px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #741323;
+  border-radius: 50%;
+  background: #fffaf2;
+  color: #c4364e;
+  font-size: 18px;
+}
+
+.g-set-hero-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.g-set-hero-text h2 {
+  margin: 0;
+  color: #fffaf2;
+  font: 700 32px Sora, sans-serif;
+  letter-spacing: -0.5px;
+}
+
+.g-set-bio {
+  max-width: 560px;
+  margin: 0;
+  color: #f0dfd5;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.g-set-email {
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ead2d0;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.g-set-mascot {
+  align-self: end;
+  justify-self: center;
+  width: 220px;
+  height: auto;
+  margin-bottom: -60px;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 18px rgba(30, 5, 12, 0.35));
+  animation: gFloat 5s ease-in-out infinite;
+}
+
+/* ---------- grid & kartu ---------- */
+.g-set-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.g-set-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.g-set-card {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: 24px 24px 24px 30px;
+  overflow: hidden;
+  border: 1px solid #eadbd2;
+  border-radius: 16px;
+  background-color: #fffdf9;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(126, 35, 53, 0.07) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 85% 80%, rgba(126, 35, 53, 0.05) 0 1px, transparent 1.5px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(249, 239, 226, 0.92));
+  background-size: 12px 12px, 15px 15px, 100% 100%;
+  box-shadow: 0 5px 16px rgba(82, 30, 38, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.g-set-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 4px;
+  border-radius: 0 5px 5px 0;
+  background: var(--wine);
+  opacity: 0.8;
+}
+
+.g-set-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(82, 30, 38, 0.09);
+  border-color: #d9b9ad;
+}
+
+.g-set-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f0e6df;
+}
+
+.g-set-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  border-radius: 17px;
+  font-size: 25px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 10px rgba(60, 25, 30, 0.05);
+}
+.g-set-icon.pink { background: #f8e5e8; color: #781d32; }
+.g-set-icon.gold { background: #fbf0d9; color: #a47c2d; }
+.g-set-icon.blue { background: #e5eef7; color: #5e83a6; }
+
+.g-set-head h3 {
+  margin: 0 0 4px;
+  color: rgb(161, 45, 61);
+  font: 700 17px Sora, sans-serif;
+}
+
+.g-set-head p {
+  margin: 0;
+  color: #a18e88;
+  font-size: 11px;
+}
+
+/* ---------- mode lihat ---------- */
+.g-set-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.g-set-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 16px;
+  border: 1px solid #f0e6df;
+  border-radius: 12px;
+  background: rgba(251, 246, 237, 0.85);
+}
+
+.g-set-detail span {
+  color: #a18e88;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.g-set-detail strong {
+  color: #4b2630;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- mode edit ---------- */
+.g-set-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: gAppear 0.2s ease;
+}
+
+.g-set-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.g-set-field label {
+  color: #5a2630;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.g-set-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1.5px solid #eadbd2;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #3c2529;
+  font: inherit;
+  font-size: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.g-set-field input:focus {
+  border-color: #c4857f;
+  box-shadow: 0 0 0 4px rgba(116, 19, 35, 0.07);
+}
+
+.g-set-field input[readonly] {
+  border-style: dashed;
+  background: #f7f2ed;
+  color: #958581;
+  cursor: not-allowed;
+}
+
+.g-set-field small {
+  align-self: flex-end;
+  color: #a18e88;
+  font-size: 10px;
+}
+
+.g-set-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- tombol ---------- */
+.g-set-btn {
+  align-self: flex-start;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.g-set-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.g-set-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.g-set-btn.solid {
+  border: 0;
+  background: linear-gradient(120deg, #741323, #8e293b);
+  color: #fffaf2;
+  box-shadow: 0 6px 14px rgba(116, 19, 35, 0.2);
+}
+
+.g-set-btn.soft {
+  margin-top: 8px;
+  border: 1.5px solid #ecd5cc;
+  background: #f8eeea;
+  color: var(--wine);
+}
+
+.g-set-btn.soft:hover { background: #f1e0da; }
+
+.g-set-btn.ghost {
+  border: 1.5px solid #eadbd2;
+  background: #fffdf9;
+  color: #765c5e;
+}
+
+/* ---------- warna avatar ---------- */
+.g-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 12px;
+}
+
+.g-swatch {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 3px solid #fffdf9;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px #dccbc1;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.g-swatch:hover { transform: scale(1.12); }
+
+.g-swatch.selected {
+  box-shadow: 0 0 0 3px var(--wine);
+  transform: scale(1.1);
+}
+
+.g-swatch.custom {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  background: conic-gradient(
+    #e5484d, #f0a35e, #f2d99d, #8fc6a1, #98bbe0, #b9a2dd, #e89aab, #e5484d
+  );
+}
+
+.g-swatch.custom span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fffdf9;
+  color: var(--wine);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.g-swatch.custom input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ---------- info akun ---------- */
+.g-set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1.5px dashed #eee1d8;
+}
+
+.g-set-row span { color: #8e7e7a; font-size: 12px; }
+.g-set-row b { color: var(--wine); font-size: 12px; }
+
+.g-set-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #e8f4eb;
+  color: #3d8057 !important;
+}
+
+.g-set-online i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #55a875;
+}
+
+.g-set-note {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fbf2dc;
+  color: #8c6e3b;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* ---------- responsif ---------- */
+@media (max-width: 1100px) {
+  .g-set-hero { grid-template-columns: auto minmax(0, 1fr); }
+  .g-set-mascot { display: none; }
+}
+
+@media (max-width: 900px) {
+  .g-set-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .g-set-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 26px 22px;
+  }
+  .g-set-avatar { width: 96px; height: 96px; font-size: 38px; }
+}
+
+/* =========================================
+   NASKAH GURU — SAMAKAN LAYOUT PENGATURAN DENGAN MURID
+   ========================================= */
+
+.g-layout .g-view {
+  display: block;
+  width: 100%;
+}
+
+/* grid dua kolom: profil | kolom kanan */
+.g-layout .g-set-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important;
+  gap: 16px !important;
+  align-items: start !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* kolom kanan: tumpukan vertikal selebar kolomnya */
+.g-layout .g-set-side {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* semua kartu: lebar penuh kolomnya, tanpa geser */
+.g-layout .g-set-grid > .g-set-card,
+.g-layout .g-set-side > .g-set-card {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  justify-self: stretch !important;
+  align-self: start !important;
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none;
+}
+
+.g-layout .g-set-card:hover {
+  transform: translateY(-3px);
+}
+
+/* banner juga selebar kontainer */
+.g-layout .g-set-hero {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 0 16px !important;
+}
+
+/* swatch: 6 per baris seperti murid */
+.g-layout .g-swatches {
+  display: grid !important;
+  grid-template-columns: repeat(6, 40px) !important;
+  justify-content: space-between;
+  gap: 14px 12px !important;
+}
+
+@media (max-width: 900px) {
+  .g-layout .g-set-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* =========================================================
+   NASKAH GURU — PANEL REVISI/KOMENTAR IKUT STICKY
+   Menjaga panel tetap terjangkau saat dokumen digulir.
+   ========================================================= */
+@media (min-width: 1101px) {
+  .g-layout .g-review-side {
+    position: sticky !important;
+    top: 16px !important;
+    align-self: start;
+    max-height: calc(100vh - 32px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+}
+
+@media (max-width: 1100px) {
+  .g-layout .g-review-side {
+    position: static !important;
+    top: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* =========================================
+   NASKAH GURU — COLLAPSIBLE DESKTOP SIDEBAR
+   ========================================= */
+
+@media (min-width: 761px) {
+  .g-layout {
+    grid-template-columns: 245px minmax(0, 1fr);
+    transition: grid-template-columns 0.25s ease;
+  }
+
+  .g-layout.sidebar-collapsed {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+
+  .g-layout.sidebar-collapsed .g-sidebar {
+    visibility: hidden;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .g-sidebar {
+    transition: opacity 0.2s ease;
+  }
+
+  .g-sidebar-collapse {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #eadbd2;
+    border-radius: 10px;
+    background: #fffaf5;
+    color: #741323;
+    font-size: 19px;
+    cursor: pointer;
+  }
+
+  .g-sidebar-collapse:hover {
+    background: #f5e9e5;
+  }
+}
+
+@media (max-width: 760px) {
+  .g-sidebar-collapse {
+    display: none;
+  }
+}
